@@ -1,0 +1,20 @@
+[Unit]
+Description=Demo web app (gunicorn)
+After=network.target
+
+[Service]
+Type=simple
+User=webapp
+Group=webapp
+WorkingDirectory=/opt/webapp
+Environment=APP_ENV=production
+Environment=APP_CONFIG=/etc/webapp/app.conf
+Environment=HOME=/opt/webapp
+ExecStart=/opt/webapp/venv/bin/gunicorn --bind 127.0.0.1:8000 --workers 2 --access-logfile /var/log/webapp/access.log --error-logfile /var/log/webapp/error.log app:app
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
